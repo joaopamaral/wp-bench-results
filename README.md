@@ -3,7 +3,7 @@
 Published [WP-Bench](https://github.com/WordPress/wp-bench) run outputs and the
 leaderboard built from them.
 
-**Leaderboard:** https://wpbench-leaderboard.space.fast/
+**Leaderboard:** https://wpbench-leaderboard.space.fast/ (also on GitHub Pages: https://joaopamaral.github.io/wp-bench-results/)
 
 ## Layout
 
