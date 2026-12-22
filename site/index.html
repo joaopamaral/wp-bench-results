@@ -1221,7 +1221,8 @@
   }
   function drawScatter(s, rows) {
     const svg = $('scatter'); if (!svg) return;
-    const pts = rows.filter(x => x.cost.total != null && x.scores.overall != null);
+    // The cost axis is logarithmic, so a run reported at $0 has no position on it.
+    const pts = rows.filter(x => x.cost.total > 0 && x.scores.overall != null);
     const W = svg.clientWidth || 800, Hh = svg.clientHeight || 380, m = { t: 16, r: 28, b: 44, l: 52 };
     svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`);
     if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="${Hh / 2}" text-anchor="middle">${esc(t('No runs with cost estimates in this suite.'))}</text>`; return; }
@@ -1355,7 +1356,7 @@
     main.innerHTML = `
       <div class="section-head" style="margin-top:0"><h2>${esc(t('How it works'))}</h2><p>${esc(t('raw run outputs are the source of truth; one small prebuilt data file is all this page needs'))}</p></div>
       <figure class="sheet pad" style="margin:0">
-        <svg class="diagram" viewBox="0 0 960 420" role="img" aria-label="${esc(t('A contributor runs wp-bench and opens a pull request with the raw output to the wp-bench-results repository; build_data.py turns the results folder and its git history into one data file; Spacefast serves the static site, and the browser fetches only that data file.'))}">
+        <svg class="diagram" viewBox="0 0 960 420" role="img" aria-label="${esc(t('A contributor runs wp-bench and opens a pull request with the raw output to the wp-bench-results repository; build_data.py turns the results folder and its git history into one data file; Spacefast and GitHub Pages serve the static site, and the browser fetches only that data file.'))}">
           <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
           <g fill="none" stroke="currentColor" stroke-width="1.5">
             <rect x="20" y="130" width="190" height="120" rx="8"/>
@@ -1364,7 +1365,7 @@
             <rect x="325" y="300" width="150" height="56" rx="6"/>
             <rect x="505" y="110" width="150" height="56" rx="6"/>
             <rect x="505" y="300" width="150" height="56" rx="6"/>
-            <rect x="755" y="100" width="200" height="80" rx="8"/>
+            <rect x="745" y="92" width="210" height="98" rx="8"/>
             <rect x="755" y="290" width="200" height="70" rx="8"/>
             <rect x="20" y="300" width="190" height="80" rx="8" stroke-dasharray="5 4"/>
           </g>
@@ -1388,9 +1389,10 @@
             <text x="580" y="248" text-anchor="middle" font-size="11">${esc(t('~65 KB per run'))}</text>
             <text x="580" y="323" text-anchor="middle" ${mono}>site/index.html</text>
             <text x="580" y="341" text-anchor="middle" font-size="11">${esc(t('static page'))}</text>
-            <text x="855" y="125" text-anchor="middle" class="t">Spacefast</text>
-            <text x="855" y="145" text-anchor="middle" font-size="11">${esc(t('serves site/ at'))}</text>
-            <text x="855" y="162" text-anchor="middle" font-size="11">wpbench-leaderboard.space.fast</text>
+            <text x="850" y="115" text-anchor="middle" class="t">Spacefast + GitHub Pages</text>
+            <text x="850" y="135" text-anchor="middle" font-size="11">${esc(t('serve site/ at'))}</text>
+            <text x="850" y="153" text-anchor="middle" font-size="10.5">wpbench-leaderboard.space.fast</text>
+            <text x="850" y="170" text-anchor="middle" font-size="10.5">joaopamaral.github.io/wp-bench-results</text>
             <text x="855" y="316" text-anchor="middle" class="t">${esc(t('Your browser'))}</text>
             <text x="855" y="336" text-anchor="middle" font-size="11">${esc(t('fetches one data file,'))}</text>
             <text x="855" y="351" text-anchor="middle" font-size="11">${esc(t('no API calls'))}</text>
@@ -1404,8 +1406,8 @@
             <line x1="475" y1="320" x2="505" y2="222"/>
             <line x1="580" y1="166" x2="580" y2="190"/>
             <line x1="580" y1="260" x2="580" y2="300"/>
-            <line x1="680" y1="140" x2="755" y2="140"/>
-            <line x1="855" y1="180" x2="855" y2="290"/>
+            <line x1="680" y1="140" x2="745" y2="140"/>
+            <line x1="855" y1="190" x2="855" y2="290"/>
           </g>
           <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"><line x1="210" y1="310" x2="300" y2="250"/></g>
           <g fill="currentColor" font-size="11" class="dim">
@@ -1416,8 +1418,8 @@
             <text x="470" y="262" text-anchor="middle">${esc(t('attribution'))}</text>
             <text x="602" y="182" text-anchor="start">${esc(t('writes'))}</text>
             <text x="602" y="285" text-anchor="start">${esc(t('renders'))}</text>
-            <text x="717" y="128" text-anchor="middle">${esc(t('push to main'))}</text>
-            <text x="717" y="158" text-anchor="middle">${esc(t('→ deploy'))}</text>
+            <text x="712" y="128" text-anchor="middle">${esc(t('push to main'))}</text>
+            <text x="712" y="158" text-anchor="middle">${esc(t('→ deploy'))}</text>
             <text x="866" y="240" text-anchor="start">GET /data/</text>
             <text x="866" y="254" text-anchor="start">leaderboard.json</text>
           </g>
@@ -1432,7 +1434,7 @@
             <li>${t('Run the benchmark: {run} writes {json} and {jsonl}.', { run: code('wp-bench run'), json: code('output/results_&lt;timestamp&gt;.json'), jsonl: code('.jsonl') })}</li>
             <li>${t("Fork {repo}, copy both files into {dir}, commit. That commit is the run's attribution here.", { repo: `<a href="https://github.com/${esc(REPO)}" rel="noopener">${esc(REPO)}</a>`, dir: code('results/') })}</li>
             <li>${t('Run {cmd}, commit the regenerated data file, open a pull request. CI checks the file shapes and that the data is current.', { cmd: code('python3 site/build_data.py') })}</li>
-            <li>${t('Merge → push to {main} → Spacefast redeploys {site}.', { main: code('main'), site: code('site/') })}</li>
+            <li>${t('Merge → push to {main} → Spacefast and GitHub Pages redeploy {site}.', { main: code('main'), site: code('site/') })}</li>
           </ol>
         </section>
         <section class="sheet pad">
@@ -1883,7 +1885,7 @@
     ["Models removed", "Modelos removidos", "Modelos eliminados"],
     ["Latest run changed", "Última execução alterada", "Última ejecución modificada"],
     ["raw run outputs are the source of truth; one small prebuilt data file is all this page needs", "as saídas brutas das execuções são a fonte da verdade; um pequeno arquivo de dados pré-gerado é tudo de que esta página precisa", "las salidas brutas de las ejecuciones son la fuente de la verdad; un pequeño archivo de datos precalculado es todo lo que necesita esta página"],
-    ["A contributor runs wp-bench and opens a pull request with the raw output to the wp-bench-results repository; build_data.py turns the results folder and its git history into one data file; Spacefast serves the static site, and the browser fetches only that data file.", "Uma pessoa ou agente roda o wp-bench e abre um pull request com a saída bruta no repositório wp-bench-results; o build_data.py transforma a pasta de resultados e seu histórico do git em um arquivo de dados; o Spacefast serve o site estático, e o navegador busca apenas esse arquivo de dados.", "Una persona o agente ejecuta wp-bench y abre un pull request con la salida bruta en el repositorio wp-bench-results; build_data.py convierte la carpeta de resultados y su historial de git en un archivo de datos; Spacefast sirve el sitio estático y el navegador solo obtiene ese archivo de datos."],
+    ["A contributor runs wp-bench and opens a pull request with the raw output to the wp-bench-results repository; build_data.py turns the results folder and its git history into one data file; Spacefast and GitHub Pages serve the static site, and the browser fetches only that data file.", "Uma pessoa ou agente roda o wp-bench e abre um pull request com a saída bruta no repositório wp-bench-results; o build_data.py transforma a pasta de resultados e seu histórico do git em um arquivo de dados; o Spacefast e o GitHub Pages servem o site estático, e o navegador busca apenas esse arquivo de dados.", "Una persona o agente ejecuta wp-bench y abre un pull request con la salida bruta en el repositorio wp-bench-results; build_data.py convierte la carpeta de resultados y su historial de git en un archivo de datos; Spacefast y GitHub Pages sirven el sitio estático y el navegador solo obtiene ese archivo de datos."],
     ["Contributor or agent", "Pessoa ou agente", "Persona o agente"],
     ["wp-bench-results repository", "repositório wp-bench-results", "repositorio wp-bench-results"],
     ["public · pull requests · CI", "público · pull requests · CI", "público · pull requests · CI"],
@@ -1893,7 +1895,7 @@
     ["aggregates per run", "agrega por execução", "agrega por ejecución"],
     ["~65 KB per run", "~65 KB por execução", "~65 KB por ejecución"],
     ["static page", "página estática", "página estática"],
-    ["serves site/ at", "serve o site/ em", "sirve site/ en"],
+    ["serve site/ at", "servem o site/ em", "sirven site/ en"],
     ["Your browser", "Seu navegador", "Tu navegador"],
     ["fetches one data file,", "busca um arquivo de dados,", "obtiene un archivo de datos,"],
     ["no API calls", "sem chamadas de API", "sin llamadas a la API"],
@@ -1913,7 +1915,7 @@
     ["Run the benchmark: {run} writes {json} and {jsonl}.", "Rode o benchmark: {run} grava {json} e {jsonl}.", "Ejecuta el benchmark: {run} escribe {json} y {jsonl}."],
     ["Fork {repo}, copy both files into {dir}, commit. That commit is the run's attribution here.", "Faça um fork de {repo}, copie os dois arquivos para {dir} e faça o commit. Esse commit é a autoria da execução aqui.", "Haz un fork de {repo}, copia los dos archivos en {dir} y haz commit. Ese commit es la autoría de la ejecución aquí."],
     ["Run {cmd}, commit the regenerated data file, open a pull request. CI checks the file shapes and that the data is current.", "Rode {cmd}, faça o commit do arquivo de dados regenerado e abra um pull request. O CI confere o formato dos arquivos e se os dados estão atualizados.", "Ejecuta {cmd}, haz commit del archivo de datos regenerado y abre un pull request. El CI comprueba el formato de los archivos y que los datos estén al día."],
-    ["Merge → push to {main} → Spacefast redeploys {site}.", "Mescle → push no {main} → o Spacefast republica o {site}.", "Fusiona → push a {main} → Spacefast vuelve a publicar {site}."],
+    ["Merge → push to {main} → Spacefast and GitHub Pages redeploy {site}.", "Mescle → push no {main} → o Spacefast e o GitHub Pages republicam o {site}.", "Fusiona → push a {main} → Spacefast y GitHub Pages vuelven a publicar {site}."],
     ["What gets ranked", "O que entra no ranking", "Qué se clasifica"],
     ["Each model's latest {full} run per suite and scoring version. Runs with a different test count ({limit}, {cats}, or an earlier revision of the suite) and other scoring versions are listed under \"Not ranked\", never ranked with full runs.", "A última execução {full} de cada modelo, por suíte e versão de pontuação. Execuções com outra quantidade de testes ({limit}, {cats} ou uma revisão anterior da suíte) e outras versões de pontuação ficam em \"Fora do ranking\", nunca ranqueadas junto com as completas.", "La última ejecución {full} de cada modelo, por suite y versión de puntuación. Las ejecuciones con otra cantidad de pruebas ({limit}, {cats} o una revisión anterior de la suite) y otras versiones de puntuación aparecen en «Fuera de la clasificación», nunca clasificadas junto a las completas."],
     ["full", "completa", "completa"],
