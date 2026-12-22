@@ -273,6 +273,9 @@ def folder_commits(results_rel: str) -> list[dict[str, Any]]:
             parts[3],
             parts[4],
         )
+        # Git prints a UTC author date as "+00:00" or "Z" depending on its version.
+        if date.endswith("+00:00"):
+            date = date[:-6] + "Z"
         files: dict[str, list[str]] = {"added": [], "removed": [], "modified": []}
         for line in body.splitlines():
             if not line.strip() or "\t" not in line:

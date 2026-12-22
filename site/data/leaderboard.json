@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-22T14:45:30+00:00",
- "source_commit": "63124afca3675f9566c7941bddc482b89342ffa5",
+ "generated_at": "2026-12-22T14:57:43+00:00",
+ "source_commit": "9e577c1863e9fa2c417bb01a7df2c3c7a3162402",
  "results_dir": "results",
  "tests": {
   "e-abilities-api-001": {
@@ -21333,7 +21333,7 @@
   {
    "sha": "47194f4226c57bf2dc62919e94f7bba6755dad92",
    "short": "47194f4",
-   "date": "2026-12-22T10:29:18+00:00",
+   "date": "2026-12-22T10:29:18Z",
    "author": "Fellyph Cintra",
    "message": "data: add claude-opus-5-6 run on wp-core-v1",
    "added": [
@@ -21455,7 +21455,7 @@
   {
    "sha": "0eb303d9d62173c776be9b3aa8d898d2f5ebfe17",
    "short": "0eb303d",
-   "date": "2026-12-22T10:29:11+00:00",
+   "date": "2026-12-22T10:29:11Z",
    "author": "Fellyph Cintra",
    "message": "data: add claude-sonnet-5-6 run on wp-core-v1",
    "added": [
@@ -21577,7 +21577,7 @@
   {
    "sha": "327469170cc0a512b8bcf9020c32083e1a069993",
    "short": "3274691",
-   "date": "2026-12-21T19:58:16+00:00",
+   "date": "2026-12-21T19:58:16Z",
    "author": "Fellyph Cintra",
    "message": "data: add gpt-6.3-astra run on wp-core-v1",
    "added": [
@@ -21699,7 +21699,7 @@
   {
    "sha": "bd2ef9916b78b885245ce0068ce0056e3476d316",
    "short": "bd2ef99",
-   "date": "2026-12-21T19:19:08+00:00",
+   "date": "2026-12-21T19:19:08Z",
    "author": "Fellyph Cintra",
    "message": "data: add gpt-6.2-astra run on wp-core-v1",
    "added": [
@@ -21821,7 +21821,7 @@
   {
    "sha": "5eacd849e6852179a3079dc35e45e7ea3305b783",
    "short": "5eacd84",
-   "date": "2026-12-21T19:19:02+00:00",
+   "date": "2026-12-21T19:19:02Z",
    "author": "Fellyph Cintra",
    "message": "data: add gpt-6.2-sol run on wp-core-v1",
    "added": [
@@ -21943,7 +21943,7 @@
   {
    "sha": "3a08cbbc971182e3d46df9b9d896195cbad5a56d",
    "short": "3a08cbb",
-   "date": "2026-12-21T19:18:57+00:00",
+   "date": "2026-12-21T19:18:57Z",
    "author": "Fellyph Cintra",
    "message": "data: add claude-sonnet-5-5 run on wp-core-v1",
    "added": [
@@ -22065,7 +22065,7 @@
   {
    "sha": "11debc448470710b76b42da6c373ec21a758152c",
    "short": "11debc4",
-   "date": "2026-12-21T19:18:52+00:00",
+   "date": "2026-12-21T19:18:52Z",
    "author": "Fellyph Cintra",
    "message": "data: add claude-fable-5-2 run on wp-core-v1",
    "added": [
@@ -22187,7 +22187,7 @@
   {
    "sha": "bdbb374453874b9d994c3fb50dc46b0c95141227",
    "short": "bdbb374",
-   "date": "2026-12-21T19:18:47+00:00",
+   "date": "2026-12-21T19:18:47Z",
    "author": "Fellyph Cintra",
    "message": "data: add claude-opus-5-5 run on wp-core-v1",
    "added": [
@@ -22309,7 +22309,7 @@
   {
    "sha": "d68c6edd3160bdce0ee8b3a5f075688b595af79d",
    "short": "d68c6ed",
-   "date": "2026-12-21T19:18:41+00:00",
+   "date": "2026-12-21T19:18:41Z",
    "author": "Fellyph Cintra",
    "message": "data: add gemini/gemini-4-hydrogen run on wp-core-v1",
    "added": [
@@ -22431,7 +22431,7 @@
   {
    "sha": "766c7b5ada42969ac7826bd38d1b6ec7b5ae8035",
    "short": "766c7b5",
-   "date": "2026-12-21T19:18:37+00:00",
+   "date": "2026-12-21T19:18:37Z",
    "author": "Fellyph Cintra",
    "message": "data: add gemini/gemini-4-helium run on wp-core-v1",
    "added": [
