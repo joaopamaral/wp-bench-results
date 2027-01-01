@@ -1978,11 +1978,12 @@
     $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<button type="button" data-lang="${k}" lang="${k}" title="${esc(v.name)}" aria-pressed="${k === LANG}">${k.toUpperCase()}</button>`).join('');
   }
   $('lang').addEventListener('click', e => {
-    const b = e.target.closest('[data-lang]'); if (!b || b.dataset.lang === LANG) return;
+    const b = e.target.closest('[data-lang]'); if (!b) return;
+    // The choice goes in the URL, next to the other parameters and the #/ view, so the link can be shared in that language.
+    qs.set('lang', b.dataset.lang); history.replaceState(null, '', `?${qs}${location.hash}`);
+    if (b.dataset.lang === LANG) return;
     LANG = b.dataset.lang;
     try { localStorage.setItem('wpb-lang', LANG); } catch {}
-    // A shared ?lang= link keeps following the choice, so a reload does not switch back.
-    if (qs.has('lang')) { qs.set('lang', LANG); history.replaceState(null, '', `?${qs}${location.hash}`); }
     applyStatic();
     if (S.loaded) render(); else main.innerHTML = `<div class="status">${esc(t('Loading runs…'))}</div>`;
   });
